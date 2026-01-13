@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${repairRequest.customerName + ' - IncidentHub'}">IncidentHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #ff9800;
+            --secondary-color: #232526;
+            --text-color: #fff;
+            --dark-card-color: #2d2f31;
+        }
+        body {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #414345 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+        .navbar {
+            background-color: var(--secondary-color) !important;
+            border-bottom: 2.5px solid var(--primary-color);
+            padding-top: 15px;
+            padding-bottom: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            color: var(--primary-color) !important;
+            font-weight: bold;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+        .navbar-brand:hover {
+            color: #d32f2f !important;
+        }
+        .nav-link {
+            color: var(--text-color) !important;
+            font-size: 1.1rem;
+            margin: 0 15px;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+        .container {
+            margin-top: 20px;
+        }
+        .card {
+            background-color: var(--dark-card-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(255, 152, 0, 0.10);
+        }
+        .card-header {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border-bottom: none;
+            padding: 22px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            letter-spacing: 1px;
+        }
+        .card-body {
+            padding: 36px 32px 32px 32px;
+        }
+        .info-label {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        .info-value {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        ul.info-value {
+            padding-left: 1.5rem;
+            margin-bottom: 20px;
+        }
+        ul.info-value li {
+            color: var(--text-color);
+            margin-bottom: 5px;
+            list-style-type: disc;
+        }
+        .status-badge {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            min-width: 120px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .status-badge:hover {
+            transform: scale(1.1);
+        }
+        .status-pending {
+            background-color: #ffc107;
+            color: #232526;
+        }
+        .status-in-progress {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+        .status-completed {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .status-cancelled {
+            background-color: #dc3545;
+            color: #fff;
+        }
+        .action-buttons {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1.5px solid var(--primary-color);
+        }
+        .action-buttons .btn {
+            margin-right: 10px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .action-buttons .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/repair-phone}">IncidentHub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                 <li class="nav-item">
+                    <a class="nav-link" th:href="@{/repair-phone/repair-requests/new}">New Incident</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link" th:href="@{/repair-phone/track}">Client</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link" th:href="@{/repair-phone/login}">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-info-circle me-2"></i>Incident Details
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-label">Reporter Name</div>
+                    <div class="info-value" th:text="${repairRequest.customerName}"></div>
+                    <div class="info-label">Asset/Device</div>
+                    <div class="info-value" th:text="${repairRequest.phoneModel}"></div>
+                    <div class="info-label">Incident Type</div>
+                    <div class="info-value" th:text="${repairRequest.issueDescription}"></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-label">Contact Number</div>
+                    <div class="info-value" th:text="${repairRequest.contactNumber}"></div>
+                    <div class="info-label">Email</div>
+                    <div class="info-value" th:text="${repairRequest.email}"></div>
+                    <div class="info-label">Status</div>
+                    <div class="info-value">
+                        <span class="status-badge"
+                              th:classappend="${repairRequest.status == T(com.repairphone.model.RepairStatus).PENDING ? 'status-pending' :
+                              (repairRequest.status == T(com.repairphone.model.RepairStatus).IN_PROGRESS ? 'status-in-progress' :
+                              (repairRequest.status == T(com.repairphone.model.RepairStatus).COMPLETED ? 'status-completed' : 'status-cancelled'))}"
+                              th:text="${repairRequest.status}">
+                        </span>
+                    </div>
+                    <div class="info-label">Created Date</div>
+                    <div class="info-value" th:text="${#temporals.format(repairRequest.createdAt, 'dd/MM/yyyy HH:mm')}"></div>
+                    <div class="info-label">Tracking Code</div>
+                    <div class="info-value" th:text="${repairRequest.trackingCode != null ? repairRequest.trackingCode : 'N/A'}"></div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <a th:href="@{/repair-phone/repair-requests/{id}/edit(id=${repairRequest.id})}" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i> Edit Incident
+                </a>
+                <a th:href="@{/repair-phone/repair/dashboard}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                </a>
+                <form th:action="@{/repair-phone/repair-requests/{id}/delete(id=${repairRequest.id})}" method="post" style="display:inline;">
+                    <input type="hidden" name="_method" value="delete"/>
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this incident?');">
+                        <i class="fas fa-trash me-2"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

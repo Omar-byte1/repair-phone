@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Incident Dashboard - IncidentHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff9800;
+            --secondary-color: #232526;
+            --text-color: #fff;
+            --dark-card-color: #2d2f31;
+            --danger-color: #d32f2f;
+            --border-color: #333;
+        }
+        body {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #414345 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .sidebar {
+            width: 280px;
+            background-color: var(--dark-card-color);
+            padding: 24px 20px 20px 20px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            border-right: 2px solid var(--primary-color);
+            color: var(--text-color);
+        }
+        .sidebar h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .sidebar .card {
+            background-color: #35383a;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            padding: 18px;
+            font-size: 1rem;
+        }
+        .sidebar .card strong {
+            color: var(--primary-color);
+        }
+        .sidebar hr {
+            border-top: 1.5px solid var(--primary-color);
+            margin: 24px 0;
+        }
+        .sidebar .btn-outline-light {
+            color: var(--text-color);
+            border-color: var(--primary-color);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .sidebar .btn-outline-light:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+        .main-content {
+            margin-left: 300px;
+            padding: 48px 40px 40px 40px;
+        }
+        .dashboard-title {
+            color: var(--primary-color);
+            font-weight: 900;
+            font-size: 2.5rem;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .dashboard-title i {
+            font-size: 2.2rem;
+            color: var(--danger-color);
+        }
+        .welcome-message {
+            color: #ffc107;
+            font-size: 1.15rem;
+            margin-bottom: 36px;
+        }
+        .summary-cards-row {
+            margin-bottom: 50px;
+        }
+        .summary-card {
+            background-color: var(--dark-card-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 14px;
+            padding: 28px 20px 24px 20px;
+            color: var(--text-color);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.25);
+        }
+        .summary-card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+        .summary-card h6 {
+            color: #ffc107;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .summary-card h4 {
+            color: var(--text-color);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .table-section {
+            margin-top: 50px;
+        }
+        .table-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .table {
+            background-color: var(--dark-card-color);
+            border: 1.5px solid var(--primary-color);
+        }
+        .table th,
+        .table td {
+            vertical-align: middle;
+            border-color: #555;
+            color: var(--text-color);
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        .table thead th {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px;
+        }
+        .table-hover tbody tr:hover {
+            background-color: #35383a;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+        .customer-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .customer-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        .customer-info {
+            color: #ffc107;
+            font-size: 0.98rem;
+        }
+        .status-select {
+            background-color: #333;
+            color: var(--text-color);
+            border: 1.5px solid #ff9800;
+            padding: 8px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+        .status-select option {
+            background-color: #333;
+            color: var(--text-color);
+            padding: 10px;
+        }
+        .tracking-code {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tracking-code .badge {
+            font-size: 1rem;
+            padding: 8px 12px;
+            background: #ffc107;
+            color: #232526;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 1rem;
+        }
+        .copy-code {
+            color: #ffc107;
+            border-color: #ffc107;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .copy-code:hover {
+            color: #fff;
+            background-color: #ffc107;
+        }
+        .btn-group .btn-sm {
+            padding: 0.3rem 0.7rem;
+            font-size: 0.875rem;
+        }
+        .modal-content {
+            background-color: var(--dark-card-color);
+            color: var(--text-color);
+            border: 1.5px solid var(--primary-color);
+        }
+        .modal-header {
+            border-bottom: 1.5px solid var(--primary-color);
+        }
+        .modal-footer {
+            border-top: 1.5px solid var(--primary-color);
+        }
+        .btn-close-white {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h5>Incident User Info</h5>
+        <div class="card p-3 mb-3">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-user-shield fs-1 me-3 text-warning"></i>
+                <div>
+                    <p class="mb-1"><strong>Username:</strong></p>
+                    <p th:text="${username}" class="mb-0">incident_user</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-3 mb-3">
+            <p class="mb-1"><strong>Password:</strong></p>
+            <p class="text-muted">********</p>
+        </div>
+        <div class="card p-3 mb-3">
+            <p class="mb-1"><strong>Account Created:</strong></p>
+            <p th:text="${#temporals.format(accountCreationDate, 'dd/MM/yyyy')}">01/01/2023</p>
+        </div>
+        <div class="card p-3">
+            <p class="mb-1"><strong>Total Incidents Resolved:</strong></p>
+            <h4 th:text="${repairRequests.?[status == 'Completed'].size()}">0</h4>
+        </div>
+        <hr>
+        <a th:href="@{/repair-phone/login}" class="btn btn-outline-light w-100 mt-3">Logout</a>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="dashboard-title"><i class="fas fa-bolt"></i> Incident Management Dashboard</div>
+        <p class="welcome-message">Welcome! Manage, track, and resolve incidents efficiently.</p>
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-5 text-center summary-cards-row">
+            <div class="col-md-3">
+                <div class="summary-card">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-exclamation-triangle summary-card-icon"></i>
+                        <div>
+                            <h6>Total Incidents</h6>
+                            <h4 th:text="${repairRequests.size()}">0</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="summary-card">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-hourglass-half summary-card-icon text-warning"></i>
+                        <div>
+                            <h6>Pending</h6>
+                            <h4 th:text="${repairRequests.?[status == 'Pending'].size()}">0</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="summary-card">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-tasks summary-card-icon text-info"></i>
+                        <div>
+                            <h6>In Progress</h6>
+                            <h4 th:text="${repairRequests.?[status == 'In Progress'].size()}">0</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="summary-card">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-check-circle summary-card-icon text-success"></i>
+                        <div>
+                            <h6>Resolved</h6>
+                            <h4 th:text="${repairRequests.?[status == 'Completed'].size()}">0</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Table -->
+        <div class="table-section">
+             <h2 class="table-title">All Incident Reports</h2>
+            <div th:if="${#lists.isEmpty(repairRequests)}">
+                <p class="text-muted">No incident reports found.</p>
+            </div>
+            <div th:if="${not #lists.isEmpty(repairRequests)}">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Reporter Name</th>
+                                <th>Asset/Device</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                                <th>Tracking Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="request : ${repairRequests}">
+                                <td>
+                                    <div class="customer-details">
+                                        <span class="customer-name" th:text="${request.customerName}"></span>
+                                        <span class="customer-info" th:text="${request.phoneModel}"></span>
+                                        <span class="customer-info" th:text="${request.issueDescription}"></span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="customer-details">
+                                        <span class="customer-info"><i class="fas fa-phone me-2"></i><span th:text="${request.contactNumber}"></span></span>
+                                        <span class="customer-info"><i class="fas fa-envelope me-2"></i><span th:text="${request.email}"></span></span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <select class="form-select status-select" th:data-id="${request.id}" th:value="${request.status}">
+                                        <option th:each="status : ${T(com.repairphone.model.RepairStatus).values()}"
+                                                th:value="${status}"
+                                                th:text="${status}"
+                                                th:selected="${status == request.status}">
+                                        </option>
+                                    </select>
+                                </td>
+                                <td th:text="${#temporals.format(request.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td>
+                                    <div class="tracking-code">
+                                        <span th:if="${request.trackingCode}" 
+                                              class="badge bg-info text-dark" 
+                                              th:text="${request.trackingCode}">
+                                        </span>
+                                        <button th:if="${request.trackingCode}" 
+                                                class="btn btn-sm btn-outline-info copy-code" 
+                                                th:data-code="${request.trackingCode}"
+                                                title="Copy to clipboard">
+                                            <i class="bi bi-clipboard"></i>
+                                        </button>
+                                        <a th:unless="${request.trackingCode}" 
+                                           th:href="@{/repair-phone/repair/generate-code/{id}(id=${request.id})}"
+                                           class="btn btn-sm btn-primary">
+                                            Generate Code
+                                        </a>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a th:href="@{/repair-phone/repair-requests/{id}(id=${request.id})}" 
+                                           class="btn btn-sm btn-outline-primary" 
+                                           title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a th:href="@{/repair-phone/repair-requests/{id}/edit(id=${request.id})}" 
+                                           class="btn btn-sm btn-outline-secondary" 
+                                           title="Edit Request">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-danger" 
+                                                data-bs-toggle="modal" 
+                                                th:data-bs-target="${'#deleteModal' + request.id}" 
+                                                title="Delete Request">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <!-- Modal -->
+                                    <div class="modal fade" th:id="${'deleteModal' + request.id}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" th:id="${'deleteModalLabel' + request.id}">Confirm Delete</h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Are you sure you want to delete the incident report for <strong th:text="${request.customerName}"></strong> (ID: <span th:text="${request.id}"></span>)?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                    <form th:action="@{/repair-phone/repair-requests/{id}/delete(id=${request.id})}" method="post" style="display: inline;">
+                                                        <input type="hidden" name="_method" value="delete"/>
+                                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

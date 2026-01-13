@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Socials - IncidentHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #ff9800;
+            --secondary-color: #232526;
+            --text-color: #fff;
+            --dark-card-color: #2d2f31;
+        }
+        body {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #414345 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 700px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .socials-title {
+            color: var(--primary-color);
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .profile-card {
+            background-color: var(--dark-card-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 14px;
+            margin-bottom: 25px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(255, 152, 0, 0.10);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.25);
+        }
+        .profile-icon {
+            font-size: 2.7rem;
+            color: var(--primary-color);
+            margin-right: 30px;
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .profile-detail {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #ffc107;
+        }
+        .profile-detail i {
+            color: #fff;
+            margin-right: 10px;
+        }
+        .home-link {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        .home-link:hover {
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+         <a th:href="@{/repair-phone}" class="home-link">
+            <i class="fas fa-arrow-left me-2"></i> Back to Home
+        </a>
+        <h1 class="socials-title">Our Socials</h1>
+        <div class="profile-card">
+            <div class="profile-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="profile-info">
+                <div class="profile-name">Omar Bakri</div>
+                <div class="profile-detail"><i class="fas fa-envelope"></i> bakri3319@gmail.com</div>
+                <div class="profile-detail"><i class="fas fa-phone"></i> 0701203128</div>
+                <div class="profile-detail">
+                    <a href="https://www.linkedin.com/in/omar-bakri" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+                <div class="profile-detail">
+                    <a href="https://github.com/omarbakri" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="profile-card">
+            <div class="profile-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="profile-info">
+                <div class="profile-name">Hamza Douk</div>
+                <div class="profile-detail"><i class="fas fa-envelope"></i> hamzadouk@gmail.com</div>
+                <div class="profile-detail"><i class="fas fa-phone"></i> 0637508350</div>
+                <div class="profile-detail">
+                    <a href="https://www.linkedin.com/in/hamza-douk" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+                <div class="profile-detail">
+                    <a href="https://github.com/hamzadouk" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - IncidentHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #ff9800;
+            --secondary-color: #232526;
+            --text-color: #fff;
+            --dark-card-color: #2d2f31;
+            --danger-color: #d32f2f;
+        }
+        body {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #414345 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .dashboard-container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0;
+        }
+        .dashboard-title {
+            color: var(--primary-color);
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        .welcome-text {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #ffc107;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        .card-section {
+            background-color: var(--dark-card-color);
+            border-radius: 14px;
+            padding: 32px 28px 28px 28px;
+            box-shadow: 0 8px 32px rgba(255, 152, 0, 0.10);
+            margin-bottom: 30px;
+            border: 2px solid var(--primary-color);
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        .card-section:nth-of-type(even) {
+            transform: translateX(50px);
+        }
+        .card-section.animate-slide-in-left {
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .card-section.animate-slide-in-right {
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        .section-title i {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        .info-item {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #ffc107;
+        }
+        .info-item i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        .info-item strong {
+            color: var(--text-color);
+        }
+        .description p {
+            margin-bottom: 15px;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        .description strong {
+            color: var(--primary-color);
+            font-style: italic;
+        }
+        .btn-custom {
+            background: linear-gradient(90deg, #d32f2f 60%, #ff9800 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .btn-custom:hover {
+            background: linear-gradient(90deg, #ff9800 60%, #d32f2f 100%);
+            color: #fff;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.25);
+        }
+        .animate-slide-down-title {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .animate-slide-down-text {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .animate-scale-in {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1 class="dashboard-title animate-slide-down-title"><i class="fas fa-bolt me-3"></i> Admin Dashboard</h1>
+        <p class="welcome-text animate-slide-down-text">Welcome, Admin! You have successfully logged in to IncidentHub's admin control center.</p>
+        <!-- About Section -->
+        <div class="card-section description">
+            <h5 class="section-title"><i class="fas fa-info-circle"></i> About this Dashboard</h5>
+            <p>
+                This admin dashboard provides full control over the IncidentHub system. Monitor incident reports, manage access, assign responders, and secure data.
+            </p>
+            <p>
+                From here, you can view logs, system configurations, feedback, and analyze performance metrics to ensure top-quality response.
+            </p>
+            <p>
+                Only authorized users may access this panel. Keep the system up to date and secure at all times.
+            </p>
+            <p>
+                <strong>"Great administrators don't just manage systems — they inspire trust, uphold quality, and drive success."</strong>
+            </p>
+        </div>
+        <!-- Admin Credentials -->
+        <div class="card-section">
+            <h5 class="section-title"><i class="fas fa-user-shield"></i> Admin Account Details</h5>
+            <p class="info-item"><i class="fas fa-user"></i> <strong>Username:</strong> admin</p>
+            <p class="info-item"><i class="fas fa-lock"></i> <strong>Password:</strong> admin123</p>
+        </div>
+        <!-- Incident Account Info -->
+        <div class="card-section">
+            <h5 class="section-title"><i class="fas fa-bolt"></i> Incident Account Details</h5>
+            <p class="info-item"><i class="fas fa-user"></i> <strong>Username:</strong> incident</p>
+            <p class="info-item"><i class="fas fa-lock"></i> <strong>Password:</strong> incident123</p>
+        </div>
+        <!-- Logout Button -->
+        <a th:href="@{/repair-phone/login}" class="btn btn-custom">
+            <i class="fas fa-sign-out-alt me-2"></i> Logout
+        </a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate title and welcome text on load
+            const title = document.querySelector('.dashboard-title');
+            const welcomeText = document.querySelector('.welcome-text');
+            title.classList.add('animate-slide-down-title');
+            welcomeText.classList.add('animate-slide-down-text');
+            // Scroll-triggered animation for card sections
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('card-section')) {
+                            if (entry.target.classList.contains('description')) {
+                                entry.target.classList.add('animate-slide-in-left');
+                            } else if (entry.target.nextElementSibling && entry.target.nextElementSibling.classList.contains('card-section')) {
+                                entry.target.classList.add('animate-slide-in-right');
+                            } else {
+                                entry.target.classList.add('animate-slide-in-left');
+                            }
+                        } else if (entry.target.classList.contains('btn-custom')) {
+                            entry.target.classList.add('animate-scale-in');
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.card-section, .btn-custom').forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
